@@ -5,6 +5,8 @@ const themeBtn = document.getElementById('theme');
 const theme_center = document.getElementById('theme-center');
 const rolling_circle = document.querySelector('.rolling-circle');
 const theme_icons = document.querySelectorAll('.theme-icon');
+const img1 = document.getElementById("img1");
+const img2 = document.getElementById("img2");
 
 if (hamburger) {
     hamburger.addEventListener('click', () => {
@@ -115,6 +117,8 @@ themeBtn.addEventListener('click', ()=>{
     theme_center.classList.toggle("active");
     rolling_circle.classList.toggle("left");
     rolling_circle.classList.toggle("right");
+    img1.classList.toggle("active");
+    img2.classList.toggle("active");
     theme_icons.forEach(element => {
         element.classList.toggle('active');
     });

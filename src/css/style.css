@@ -203,7 +203,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: clamp(0.2rem, 1vw, 3rem);
+    gap: clamp(0.2rem, 5vw, 3rem);
     padding: 0 clamp(0.5rem, 2vw, 2rem);
 }
 
@@ -239,7 +239,7 @@ body {
     object-position: center;
 } */
 .intro-image {
-    height: 100%;
+    height: 80%;
     aspect-ratio: 1;
     position: relative;
     /* flex: 1; */
@@ -279,28 +279,71 @@ body {
     z-index: 1;
     transform-origin: bottom center;
 } 
+
 .intro-image>.img-container .deg5{
-    animation: Rotate5Deg 0.5s 1.2s ease-in forwards;
+    
     filter: brightness(0) saturate(100%) invert(81%) sepia(66%) saturate(1746%) hue-rotate(8deg) brightness(103%) contrast(101%);
+    /* visibility:  hidden; */
+   animation: Rotate5DegOut 0.3s 0s ease-in forwards;
+    
 }
 .intro-image>.img-container .deg10{
-    animation: Rotate10Deg 0.3s 1.2s ease-in forwards;
+    
     filter: brightness(0) saturate(100%) invert(74%) sepia(41%) saturate(7395%) hue-rotate(215deg) brightness(98%) contrast(106%);
+    /* visibility: hidden; */
+   animation: Rotate10DegOut 0.3s 0s ease-in forwards;
+   
+}
+.intro-image>.img-container .deg5.active{
+    visibility: visible;
+    animation: Rotate5Deg 0.5s 0.5s ease-in forwards;
+}
+    
+.intro-image>.img-container .deg10.active{
+    visibility: visible;
+    animation: Rotate10Deg 0.3s 0.5s ease-in forwards;
+    
 }
 @keyframes Rotate5Deg{
     0%{
         rotate: 0deg;
+        opacity: 0;
     }
+    
     100%{
         rotate: 5deg;
+        opacity: 1;
     }
 }
 @keyframes Rotate10Deg{
     0%{
         rotate: 0deg;
+        opacity: 0;
     }
     100%{
         rotate: 10deg;
+        opacity: 1;
+    }
+}
+@keyframes Rotate5DegOut{
+    0%{
+        rotate: 5deg;
+        opacity: 1;
+    }
+    
+    100%{
+        rotate: 0deg;
+        opacity: 0;
+    }
+}
+@keyframes Rotate10DegOut{
+    0%{
+        rotate: 10deg;
+        opacity: 1;
+    }
+    100%{
+        rotate: 0deg;
+        opacity: 0;
     }
 }
 .intro-text {
@@ -828,14 +871,15 @@ body:has(.theme-center.active) .portfolio-card:hover {
         gap: 1rem;
         padding: 1rem 0;
     }
-
+    .intro-image{
+        height: 100%;
+    }
     .intro-image img {
-        width: clamp(20vw, 60vw, 70vw);
+        width: 100%;
+        /* width: clamp(20vw, 60vw, 70vw); */
     }
 
-    .intro-text h1 {
-        margin-top: 1rem;
-    }
+    
 
     .intro-buttons {
         flex-direction: row;
@@ -844,13 +888,15 @@ body:has(.theme-center.active) .portfolio-card:hover {
     }
 
     .intro-text h1 {
-        font-size: clamp(2rem, 10vw, 15rem);
+        text-align: center;
+        font-size: clamp(1rem, 1.5rem, 3rem);
         margin-bottom: clamp(0.5rem, 2vw, 1rem);
         line-height: 1.2;
     }
 
     .intro-text p {
-        font-size: clamp(1.25rem, 3vw, 3rem);
+        text-align: center;
+        font-size: clamp(0.5rem, 0.9rem, 3rem);
         margin-bottom: clamp(0.5rem, 2vw, 2rem);
         line-height: 1.6;
     }
@@ -970,14 +1016,16 @@ body:has(.theme-center.active) .portfolio-card:hover {
     .navbar.light-mode .nav-menu a::after {
         background-color: #000000;
     }
-    .intro-text h1 {
-        font-size: clamp(2rem, 8vw, 10rem);
+   .intro-text h1 {
+        text-align: center;
+        font-size: clamp(1rem, 2rem, 3rem);
         margin-bottom: clamp(0.5rem, 2vw, 1rem);
         line-height: 1.2;
     }
 
     .intro-text p {
-        font-size: clamp(1.25rem, 3vw, 3rem);
+        text-align: center;
+        font-size: clamp(0.5rem, 0.9rem, 3rem);
         margin-bottom: clamp(0.5rem, 2vw, 2rem);
         line-height: 1.6;
     }
@@ -989,13 +1037,16 @@ body:has(.theme-center.active) .portfolio-card:hover {
         flex-direction: column;
         gap: 1.5rem;
     }
-
+    .intro-image{
+        height: 100%;
+       
+    }
     .intro-image img {
-        width: clamp(20vw, 60vw, 70vw);
+        width: 100%;
+        /* width: clamp(20vw, 60vw, 70vw); */
     }
 
     .intro-buttons {
-        flex-direction: column;
         width: 100%;
     }
 
@@ -1041,7 +1092,9 @@ body:has(.theme-center.active) .portfolio-card:hover {
     .intro-container {
         gap: 2rem;
     }
-
+    .intro-image{
+        height: 70%;
+    }
     .portfolio-grid {
         grid-template-columns: repeat(2, 1fr);
     }
